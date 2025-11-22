@@ -18,6 +18,11 @@ app.use(
   }),
 );
 
+//import routes
+import healthCheckRoute from "./routes/healthcheck.routes.js";
+
+app.use("/api/v1/healthcheck", healthCheckRoute);
+
 app.get("/", (req, res) => {
   res.send("server is running");
 });
