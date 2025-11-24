@@ -32,3 +32,36 @@ export const userLoginValidator = () => {
     body("password").trim().notEmpty().withMessage("Password is required"),
   ];
 };
+
+export const userForgotPasswordValidator = () => {
+  return [
+    body("email")
+      .trim()
+      .notEmpty()
+      .withMessage("Email is required")
+      .isEmail()
+      .withMessage("Email is not valid"),
+  ];
+};
+
+export const userResetPasswordValidator = () => {
+  return [
+    body("newPassword")
+      .trim()
+      .notEmpty()
+      .withMessage("New Password is required"),
+  ];
+};
+
+export const userChangePasswordValidator = () => {
+  return [
+    body("oldPassword")
+      .trim()
+      .notEmpty()
+      .withMessage("Old Password is required"),
+    body("newPassword")
+      .trim()
+      .notEmpty()
+      .withMessage("New Password is required"),
+  ];
+};
