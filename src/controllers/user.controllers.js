@@ -279,7 +279,7 @@ export const forgotPasswordHandler = asyncHandler(async (req, res) => {
 
 export const resetPasswordHandler = asyncHandler(async (req, res) => {
   const { newPassword } = req.body;
-  const resetPasswordToken = req.params;
+  const { resetPasswordToken } = req.params;
   if (!resetPasswordToken) {
     throw new ApiError(400, "Reset Password Token is missing");
   }
