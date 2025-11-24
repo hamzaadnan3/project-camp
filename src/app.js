@@ -20,8 +20,10 @@ app.use(
 
 //import routes
 import healthCheckRoute from "./routes/healthcheck.routes.js";
+import userRoute from "./routes/user.route.js";
 
 app.use("/api/v1/healthcheck", healthCheckRoute);
+app.use("/api/v1/auth", userRoute);
 
 app.get("/", (req, res) => {
   res.send("server is running");

@@ -19,7 +19,7 @@ const generateAccessAndRefreshToken = async (userId) => {
   }
 };
 
-const userRegistrationHandler = asyncHandler(async (req, res) => {
+export const userRegistrationHandler = asyncHandler(async (req, res) => {
   const { email, username, password } = req.body;
 
   const existingUser = await User.findOne({
@@ -67,5 +67,51 @@ const userRegistrationHandler = asyncHandler(async (req, res) => {
         "User registered successfully, please verify your email",
         { user: userCreated },
       ),
+    );
+});
+
+export const userLoginHandler = asyncHandler(async (req, res) => {
+  const { email, password } = req.body;
+  if (!email) {
+    throw new ApiError(400, "Username and email is required");
+  }
+  const existingUser = await User.findOne({
+    email,
+  });
+  if (!existingUser) {
+    throw new ApiError(400, "User does not exist! Please signup first.");
+  }
+  const isPasswordValid = existingUser.isPasswordMatched(password);
+  if (!isPasswordValid) {
+    throw new ApiError(400, "Invalid credentials");
+  }
+
+  const { accessToken, refreshToken } = generateAccessAndRefreshToken(
+    existingUser._id,
+  );
+
+  const loggedInUser = await User.findById(user._id).select(
+    "-password -refreshToken -isEmailVerified -isEmailVerifiedExpirey -isEmailVerifiedToken",
+  );
+
+  if (!loggedInUser) {
+    throw new ApiError(500, "Something went wrong");
+  }
+
+  const options = {
+    httpOnly: true,
+    secure: true,
+  };
+
+  return res
+    .status(200)
+    .cookie("accessToken", accessToken, options)
+    .cookie("refreshToken", refreshToken, options)
+    .json(
+      new ApiResponse(200, "User login successfully.", {
+        user: loggedInUser,
+        accessToken,
+        refreshToken,
+      }),
     );
 });
