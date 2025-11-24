@@ -78,4 +78,4 @@ const resetPasswordMailgenContent = (username, resetPasswordUrl) => {
   };
 };
 
-export { resetPasswordMailgenContent, verifyEmailMailgenContent };
+export { resetPasswordMailgenContent, verifyEmailMailgenContent, sendEmail };
